@@ -82,8 +82,9 @@ async function capture(url: string, executablePath: string): Promise<Uint8Array>
     ],
     executablePath,
     headless: true,
-    // Same 1.905 ratio as the 1200x630 output; 2x density so text stays sharp at 2560x1344
-    defaultViewport: { width: 1280, height: 672, deviceScaleFactor: 2 },
+    // Same 1.905 ratio as the 1200x630 output; 1920 wide shows the page as on a desktop
+    // monitor so the hero isn't a close crop. 2x density keeps text sharp when downscaled.
+    defaultViewport: { width: 1920, height: 1008, deviceScaleFactor: 2 },
   });
 
   try {

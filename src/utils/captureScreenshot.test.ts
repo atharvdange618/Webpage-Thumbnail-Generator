@@ -47,6 +47,15 @@ describe("captureScreenshot", () => {
     expect(goto).toHaveBeenCalledWith("https://example.com", { waitUntil: "networkidle2" });
   });
 
+  it("captures at a 1920x1008 desktop viewport", async () => {
+    await captureScreenshot("https://example.com");
+    expect(launch).toHaveBeenCalledWith(
+      expect.objectContaining({
+        defaultViewport: { width: 1920, height: 1008, deviceScaleFactor: 2 },
+      })
+    );
+  });
+
   it("throws a clear error when CHROMIUM_PATH is not set", async () => {
     vi.stubEnv("CHROMIUM_PATH", "");
     await expect(captureScreenshot("https://example.com")).rejects.toThrow("CHROMIUM_PATH is not set");
